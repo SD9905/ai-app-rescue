@@ -1,0 +1,109 @@
+name: Build promo video
+
+# The promo is rendered on GitHub Actions from the source in promo/.
+# Generated files are attached to the "promo-v1" GitHub Release.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'promo/**'
+      - '.github/workflows/build-promo.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-promo:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow + numpy
+        run: python -m pip install --upgrade pip pillow numpy
+
+      - name: Ensure ffmpeg with libflite and libx264
+        shell: pwsh
+        run: |
+          $ff = Get-Command ffmpeg -ErrorAction SilentlyContinue
+          $ok = $false
+          if ($ff) {
+            $filters = (& $ff.Source -hide_banner -filters 2>&1 | Out-String)
+            $encoders = (& $ff.Source -hide_banner -encoders 2>&1 | Out-String)
+            $ok = ($filters -match ' flite ') -and ($encoders -match 'libx264')
+          }
+          Write-Host "preinstalled ffmpeg usable: $ok"
+          if (-not $ok) {
+            $zip = Join-Path $env:RUNNER_TEMP 'ffmpeg-full.7z'
+            curl.exe -L --fail --retry 3 -o $zip 'https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-full.7z'
+            $dir = Join-Path $env:RUNNER_TEMP 'ffmpeg-full'
+            $seven = (Get-Command 7z -ErrorAction SilentlyContinue).Source
+            if (-not $seven) { $seven = 'C:\Program Files\7-Zip\7z.exe' }
+            & $seven x $zip "-o$dir" -y | Out-Null
+            $exe = Get-ChildItem -Path $dir -Recurse -Filter ffmpeg.exe | Select-Object -First 1
+            Write-Host "using $($exe.FullName)"
+            "FFMPEG=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+            $exe.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          }
+
+      - name: Restore avatar asset from base64
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path promo/images | Out-Null
+          $b64 = (Get-Content 'promo/images/profile-avatar.png.b64' -Raw).Trim()
+          [IO.File]::WriteAllBytes((Join-Path $env:GITHUB_WORKSPACE 'promo/images/profile-avatar.png'), [Convert]::FromBase64String($b64))
+
+      - name: Run scanner tests (repo checks)
+        shell: pwsh
+        env:
+          PYTHONUTF8: '1'
+        run: python -m unittest discover -s tools -p "test_*.py" -v
+
+      - name: Render promo (Pillow + numpy + ffmpeg)
+        shell: pwsh
+        env:
+          PYTHONIOENCODING: 'utf-8'
+        run: python promo/make_promo_video.py --render
+
+      - name: Show generated files
+        shell: pwsh
+        run: Get-ChildItem promo/video -File | Select-Object Name, Length
+
+      - name: Upload Actions artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-app-rescue-promo-${{ github.run_number }}
+          path: |
+            promo/video/AI_App_Rescue_Promo_1080p.mp4
+            promo/video/AI_App_Rescue_Promo_poster.png
+            promo/video/AI_App_Rescue_Promo_endcard.png
+            promo/video/AI_App_Rescue_Promo_en.srt
+          retention-days: 30
+
+      - name: Publish GitHub Release (promo-v1)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = 'promo-v1'
+          $title = 'AI App Rescue promo video — built on GitHub Actions'
+          $notes = "Full 1080p promo, 1920×1080, 30 fps, 52.7 s — rendered entirely on GitHub Actions from promo/make_promo_video.py. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          $files = @(
+            'promo/video/AI_App_Rescue_Promo_1080p.mp4',
+            'promo/video/AI_App_Rescue_Promo_poster.png',
+            'promo/video/AI_App_Rescue_Promo_endcard.png',
+            'promo/video/AI_App_Rescue_Promo_en.srt'
+          )
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag @files --clobber
+          } else {
+            gh release create $tag @files --title $title --notes $notes
+          }
