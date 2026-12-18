@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="AI App Rescue — Your AI-built app almost works. I make it work.">
+  <defs>
+    <radialGradient id="glow" cx="86%" cy="10%" r="75%">
+      <stop offset="0" stop-color="#c9f768" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#c9f768" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warm" cx="0%" cy="100%" r="60%">
+      <stop offset="0" stop-color="#ff7a59" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#ff7a59" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" fill="none" stroke="#f3f1e8" stroke-opacity=".035"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#07100c"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect width="1200" height="630" fill="url(#warm)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- brand -->
+  <rect x="60" y="46" width="38" height="38" rx="10" fill="#c9f768"/>
+  <path d="M75 58l-7 7 7 7M83 58l7 7-7 7" fill="none" stroke="#07100c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 55l-8 20" fill="none" stroke="#ff6f4d" stroke-width="3.4" stroke-linecap="round"/>
+  <text x="110" y="71" font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="800" fill="#f3f1e8">AI APP <tspan fill="#c9f768">RESCUE</tspan></text>
+  <text x="278" y="70" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#7e8c80">by Sara</text>
+  <text x="1140" y="70" text-anchor="end" font-family="Consolas, monospace" font-size="11" letter-spacing="1.2" fill="#7e8c80">FIXED-SCOPE ENGINEERING RESCUE</text>
+
+  <!-- headline -->
+  <text x="60" y="205" font-family="Segoe UI, system-ui, sans-serif" font-size="78" font-weight="800" letter-spacing="-3" fill="#f3f1e8">Your AI-built app</text>
+  <text x="60" y="290" font-family="Segoe UI, system-ui, sans-serif" font-size="78" font-weight="800" letter-spacing="-3" fill="#f3f1e8">almost works.</text>
+  <text x="60" y="375" font-family="Segoe UI, system-ui, sans-serif" font-size="78" font-weight="800" letter-spacing="-3" fill="#c9f768">I make it work.</text>
+  <text x="62" y="451" font-family="Segoe UI, system-ui, sans-serif" font-size="25" font-weight="600" fill="#f3f1e8">Bug fixes. Broken builds. Failing CI.</text>
+  <text x="62" y="487" font-family="Segoe UI, system-ui, sans-serif" font-size="19" fill="#a8b3a8">A tested PR or patch, with evidence you can check.</text>
+
+  <!-- chips -->
+  <g font-family="Consolas, monospace" font-size="12" font-weight="700">
+    <rect x="62" y="523" width="118" height="34" rx="17" fill="#162e1f" stroke="#8ab44e"/>
+    <text x="121" y="545" text-anchor="middle" fill="#c9f768">FIXED SCOPE</text>
+    <rect x="190" y="523" width="122" height="34" rx="17" fill="none" stroke="#4c6352"/>
+    <text x="251" y="545" text-anchor="middle" fill="#f3f1e8">24-72H TARGET</text>
+    <rect x="322" y="523" width="170" height="34" rx="17" fill="none" stroke="#4c6352"/>
+    <text x="407" y="545" text-anchor="middle" fill="#f3f1e8">TESTED PR OR PATCH</text>
+  </g>
+
+  <!-- terminal -->
+  <rect x="862" y="151" width="280" height="334" rx="20" fill="#0d1d14" stroke="#769646" stroke-width="1.5"/>
+  <circle cx="887" cy="175" r="4.5" fill="#ff6b60"/>
+  <circle cx="902" cy="175" r="4.5" fill="#f6c05e"/>
+  <circle cx="917" cy="175" r="4.5" fill="#8bdc75"/>
+  <text x="934" y="179" font-family="Consolas, monospace" font-size="12" fill="#7e8c80">rescue.log</text>
+  <line x1="886" y1="197" x2="1118" y2="197" stroke="#2a3c30"/>
+  <g font-family="Consolas, monospace" font-size="14" font-weight="700">
+    <text x="887" y="225" fill="#ff6b6b">FAIL   build failed</text>
+    <text x="887" y="251" fill="#ff6b6b">FAIL   4 tests failed</text>
+    <text x="887" y="295" fill="#c9f768">PASS   fix applied</text>
+    <text x="887" y="321" fill="#c9f768">PASS   built in 4.2s</text>
+    <text x="887" y="347" fill="#c9f768">PASS   4 passed</text>
+    <text x="887" y="373" fill="#c9f768">PASS   PR ready</text>
+  </g>
+  <line x1="886" y1="414" x2="1118" y2="414" stroke="#2a3c30"/>
+  <rect x="886" y="436" width="78" height="22" rx="4" fill="#c9f768"/>
+  <text x="925" y="452" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="800" fill="#07100c">VERIFIED</text>
+
+  <line x1="60" y1="585" x2="1140" y2="585" stroke="#2a3c30"/>
+  <text x="60" y="609" font-family="Consolas, monospace" font-size="14" fill="#a8b3a8">github.com/SD9905/ai-app-rescue</text>
+  <text x="1140" y="609" text-anchor="end" font-family="Segoe UI, system-ui, sans-serif" font-size="14" fill="#7e8c80">AI-assisted. Human-reviewed.</text>
+</svg>
