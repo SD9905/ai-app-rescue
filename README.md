@@ -4,7 +4,7 @@
 
 Fixed-scope bug fixes, build repairs, and CI rescue for founders and small teams shipping with Lovable, Bolt, Cursor, Replit, Claude Code — or by hand.
 
-[Live site](https://sd9905.github.io/ai-app-rescue/) · [Request a free scope check](https://github.com/SD9905/ai-app-rescue/issues/new?template=rescue-request.yml) · [Proof](#proof)
+[Live site](https://sd9905.github.io/ai-app-rescue/) · [Hire on Fiverr](https://www.fiverr.com/sara9905/fix-your-ai-app-bugs-and-build-errors-and-failing-ci) · [Request a free scope check](https://github.com/SD9905/ai-app-rescue/issues/new?template=rescue-request.yml) · [Proof](#proof)
 
 ---
 
@@ -107,7 +107,7 @@ It checks manifests, scripts, lockfiles, CI workflows, tests, and basic secret-h
 ## Contact
 
 - **GitHub:** [Open a rescue request](https://github.com/SD9905/ai-app-rescue/issues/new?template=rescue-request.yml) (public info only — no secrets)
-- **Fiverr:** link added once the listing is live
+- **Fiverr:** [Hire AI App Rescue on Fiverr](https://www.fiverr.com/sara9905/fix-your-ai-app-bugs-and-build-errors-and-failing-ci) — short link: [fiverr.com/s/vb85daD](https://www.fiverr.com/s/vb85daD)
 - **More work:** [github.com/SD9905](https://github.com/SD9905)
 
 ---
