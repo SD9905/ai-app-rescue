@@ -20,9 +20,9 @@ AI-assisted, human-reviewed. Scope agreed before you order. No fake tests, no hi
 
 | Package | Launch price | Best for | What you get |
 |---|---:|---|---|
-| **Quick Fix** | **$39** | One clear failure | One confirmed bug **or** one failing GitHub Actions workflow fixed and verified; PR or patch; short root-cause note; 1 revision; 48h target |
-| **Rescue** | **$99** | A broken flow or a cluster of bugs | Up to 3 related bugs or 1 broken user flow; regression test; build + CI check; verification notes; 2 revisions; 7-day fix warranty; 72h target |
-| **Full Rescue** | **$249** | A release that needs to ship | Up to 6 bugs or 2 broken flows; build, CI & deploy-config fixes; regression tests; deployment checklist; handover doc; 3 revisions; 7-day warranty; 5-day target |
+| **Quick Fix** | **$40** | One clear failure | One confirmed bug **or** one failing GitHub Actions workflow fixed and verified; PR or patch; short root-cause note; 1 revision; 48h target |
+| **Rescue** | **$100** | A broken flow or a cluster of bugs | Up to 3 related bugs or 1 broken user flow; regression test; build + CI check; verification notes; 2 revisions; 7-day fix warranty; 72h target |
+| **Full Rescue** | **$250** | A release that needs to ship | Up to 6 bugs or 2 broken flows; build, CI & deploy-config fixes; regression tests; deployment checklist; handover doc; 3 revisions; 7-day warranty; 5-day target |
 
 Need something recurring? Monthly maintenance retainers start at $199/month. Ask first.
 
@@ -88,7 +88,7 @@ If I cannot reproduce or scope the problem, I tell you before you order. If an a
 Build, CI, and deployment configuration are in scope. I can help with a deployment only when credentials can be used safely. I never need your long-lived production secrets.
 
 **Is rush delivery available?**
-Often, yes. Ask first; when I can fit it in, a 24-hour jump is +$29.
+Often, yes. Ask first; when I can fit it in, a 24-hour jump is +$30.
 
 **I’m not sure this is the right package.**
 Send the error. A scope check is free, and “not a fit” is a valid answer.
