@@ -1,0 +1,84 @@
+name: Free scope check
+description: Tell me what is broken. I will reply with whether it is a fit, what I would do, and an ETA. This form is public — never include secrets.
+title: "[RESCUE] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Before you submit
+
+        This form is **public**. Do not include API keys, passwords, `.env` values, customer data, or anything else you would not want indexed.
+
+        A scope check is free and does not create an order. If it is a fit, I will send you the next step.
+
+  - type: input
+    id: repo
+    attributes:
+      label: Repository or project link
+      description: Public repo, live demo, or say "private — I will share access after we agree on scope". Do not paste credentials.
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+
+  - type: textarea
+    id: failing
+    attributes:
+      label: What is failing?
+      description: The exact command or user flow, the error text (redacted), and when it started. Paste the shortest useful log.
+      placeholder: |
+        Command: npm run build
+        Expected: production build completes
+        Actual: "TypeError: Cannot read properties of undefined (reading 'map')"
+        Started after: ...
+    validations:
+      required: true
+
+  - type: input
+    id: stack
+    attributes:
+      label: Stack and tools
+      description: E.g. Next.js 15 + Supabase, built with Lovable. Python 3.12 + FastAPI. GitHub Actions.
+      placeholder: Next.js / TypeScript / Supabase / Lovable
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What does “fixed” look like?
+      description: One or two concrete, checkable outcomes. E.g. "npm run build exits 0", "checkout completes with Stripe test card 4242".
+      placeholder: Build passes and the Stripe test checkout reaches the success page.
+    validations:
+      required: true
+
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you already tried?
+      description: Optional, but it saves time. Include anything the AI tools already changed.
+      placeholder: Reinstalled dependencies, changed Node version, tried the same prompt three times...
+    validations:
+      required: false
+
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: How urgent is it?
+      options:
+        - Just exploring
+        - This week
+        - Within 72 hours
+        - ASAP (rush may be possible)
+      default: 0
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Public-safety check
+      options:
+        - label: I confirm this issue contains no secrets or private customer data and can be discussed publicly.
+          required: true
+        - label: I understand this is a free scope request, not a paid order, and no work starts until scope and price are agreed.
+          required: true
